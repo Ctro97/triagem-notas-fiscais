@@ -94,6 +94,9 @@ uvicorn src.main:app --reload
 ## Como a IA foi utilizada no desenvolvimento
 
 * **Geração e Estruturação de Código:** Todo o código da aplicação (estrutura de pastas, motor de regras determinístico, queries SQL com controle de concorrência, testes automatizados e interface HTML/Tailwind do dashboard) foi gerado com apoio de IA generativa a partir da especificação de arquitetura e regras de negócio definidas para o problema.
+
+## Passos manuais após geração de código
+
 * **Validação Ponta a Ponta e Depuração:** Todas as funcionalidades, fluxos de exceção (divergências de valor, CNPJ inválido, duplicidade, pedido fechado/inexistente e alçada) e comportamentos de idempotência foram testados manualmente via Dashboard, Swagger e consultas diretas no banco PostgreSQL (Neon), incluindo ajustes de compatibilidade de schema Pydantic com o SDK `google-genai` e atualização do modelo para `gemini-3.5-flash-lite`.
 * **Governança e Segurança de Credenciais:** Revisão manual das variáveis de ambiente (`.env` isolado no `.gitignore`), garantia de que nenhuma chave de API (`DATABASE_URL` ou `GEMINI_API_KEY`) fosse versionada no repositório público e validação de que o LLM atua estritamente na extração de dados, sem poder de decisão sobre aprovação ou rejeição financeira.
 
