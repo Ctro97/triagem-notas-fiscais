@@ -1,4 +1,4 @@
-# Triagem Inteligente de Notas Fiscais — Contas a Pagar
+# Triagem Inteligente de Notas Fiscais
 
 Serviço de automação auditável e idempotente para conferência de Notas Fiscais (JSON estruturado e texto/OCR não estruturado) contra Pedidos de Compra.
 
@@ -81,7 +81,7 @@ uvicorn src.main:app --reload
 
 ---
 
-## O que Ficou de Fora e Próximos Passos (Com Mais Tempo)
+## O que ficou de fora e próximos passos (com mais tempo)
 
 * **Autenticação e Controle de Acesso (RBAC):** O endpoint `/notas/{nota_id}/revisao` e o botão `/resetar-demo` são abertos para facilitar a avaliação. Em produção, seria essencial implementar autenticação (OAuth2/JWT) para capturar automaticamente o usuário logado e restringir ações.
 * **Ingestão Real de Arquivos (PDF/XML/Imagem) e Filas Assíncronas:** O MVP processa payloads JSON e strings simulando OCR. Com mais tempo, adicionaria upload de PDFs/XMLs de NF-e, armazenamento em Object Storage (S3/GCS/AWS) e processamento assíncrono via fila.
@@ -91,7 +91,7 @@ uvicorn src.main:app --reload
 
 ---
 
-## Como a IA Foi Utilizada no Desenvolvimento
+## Como a IA foi utilizada no desenvolvimento
 
 * **Geração e Estruturação de Código:** Todo o código da aplicação (estrutura de pastas, motor de regras determinístico, queries SQL com controle de concorrência, testes automatizados e interface HTML/Tailwind do dashboard) foi gerado com apoio de IA generativa a partir da especificação de arquitetura e regras de negócio definidas para o problema.
 * **Validação Ponta a Ponta e Depuração:** Todas as funcionalidades, fluxos de exceção (divergências de valor, CNPJ inválido, duplicidade, pedido fechado/inexistente e alçada) e comportamentos de idempotência foram testados manualmente via Dashboard, Swagger e consultas diretas no banco PostgreSQL (Neon), incluindo ajustes de compatibilidade de schema Pydantic com o SDK `google-genai` e atualização do modelo para `gemini-3.5-flash-lite`.
