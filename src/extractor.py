@@ -2,14 +2,21 @@ import json
 import os
 import re
 from typing import Optional, Protocol
-from pydantic import BaseModel, Field, ValidationError
+from pydantic import BaseModel, ValidationError, field_validator
 
 
 class DadosExtraidosNota(BaseModel):
     cnpj_emitente: Optional[str] = None
     numero_nota: Optional[str] = None
     numero_pedido: Optional[str] = None
-    valor_total: Optional[float] = Field(default=None, gt=0)
+    valor_total: Optional[float] = None
+
+    @field_validator("valor_total")
+    @classmethod
+    def validar_valor_positivo(cls, v: Optional[float]) -> Optional[float]:
+        if v is not None and v <= 0:
+            raise ValueError("valor_total deve ser maior que zero")
+        return v
 
 
 class ResultadoExtracao(BaseModel):
@@ -95,7 +102,7 @@ class GeminiNotaExtractor:
     Ativada automaticamente quando GEMINI_API_KEY está configurada.
     """
 
-    nome = "gemini-2.5-flash"
+    nome = "gemini-3.5-flash-lite"
     versao_prompt = "prompt-nf-v1.0"
 
     PROMPT_TEMPLATE = (
@@ -143,8 +150,8 @@ class GeminiNotaExtractor:
         )
 
 
-def get_extractor() -> NotaExtractor:
+def get_extractor(forcar_mock: bool = False) -> NotaExtractor:
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
-    if api_key:
+    if not forcar_mock and api_key:
         return GeminiNotaExtractor(api_key=api_key)
     return MockRegexNotaExtractor()

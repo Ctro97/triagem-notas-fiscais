@@ -74,7 +74,10 @@ def carregar_dados_iniciais(
     }
 
 
-def processar_notas_pendentes(extractor: Optional[NotaExtractor] = None) -> dict:
+def processar_notas_pendentes(
+    extractor: Optional[NotaExtractor] = None,
+    usar_ia: bool = True,
+) -> dict:
     """
     Processa todas as notas pendentes garantindo:
     - Concorrência segura via FOR UPDATE SKIP LOCKED
@@ -82,7 +85,7 @@ def processar_notas_pendentes(extractor: Optional[NotaExtractor] = None) -> dict
     - Decisão determinística em código
     - Persistência idempotente + trilha completa de auditoria
     """
-    ext = extractor or get_extractor()
+    ext = extractor or get_extractor(forcar_mock=not usar_ia)
     resumo_status: dict[str, int] = {
         "Aprovada": 0,
         "Revisão humana": 0,
@@ -230,10 +233,21 @@ def processar_notas_pendentes(extractor: Optional[NotaExtractor] = None) -> dict
                 )
 
     return {
+        "extrator_configurado": ext.nome,
         "total_processadas_agora": len(detalhes_lote),
         "resumo_por_status": resumo_status,
         "detalhes": detalhes_lote,
     }
+
+
+def resetar_base_demo() -> dict:
+    """Limpa as tabelas da demonstração para permitir novas rodadas de teste."""
+    with get_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                "TRUNCATE TABLE auditoria_triagem, decisoes_notas, notas_fiscais, pedidos_compra RESTART IDENTITY CASCADE;"
+            )
+    return {"mensagem": "Base de demonstração resetada com sucesso."}
 
 
 def listar_notas(status_filtro: Optional[str] = None) -> list[dict]:

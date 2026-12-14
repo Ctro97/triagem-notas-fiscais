@@ -13,10 +13,12 @@ from src.service import (
     obter_detalhe_nota,
     processar_notas_pendentes,
     registrar_revisao_humana,
+    resetar_base_demo,
 )
 
 LOGO_PATH = Path(__file__).resolve().parent / "logo_solides.png"
 LOGO_B64 = base64.b64encode(LOGO_PATH.read_bytes()).decode("utf-8") if LOGO_PATH.exists() else ""
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -54,8 +56,13 @@ def endpoint_carga():
 
 
 @app.post("/processar")
-def endpoint_processar():
-    return processar_notas_pendentes()
+def endpoint_processar(usar_ia: bool = Query(default=True, description="Usa Gemini se GEMINI_API_KEY estiver configurada; false força fallback Regex.")):
+    return processar_notas_pendentes(usar_ia=usar_ia)
+
+
+@app.post("/resetar-demo")
+def endpoint_resetar_demo():
+    return resetar_base_demo()
 
 
 @app.get("/notas")
@@ -113,12 +120,19 @@ def dashboard():
         <p class="text-slate-400 text-sm mt-0.5">Conferência automatizada contra Pedidos de Compra com trilha de auditoria</p>
       </div>
       <div class="flex flex-wrap items-center gap-2.5">
+        <label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-900/80 border border-slate-800 text-xs font-medium text-slate-300 cursor-pointer select-none hover:border-slate-700 transition">
+          <input type="checkbox" id="chkUsarIA" checked class="accent-[#EB14ED] w-3.5 h-3.5 cursor-pointer" />
+          <span>Usar IA (Gemini)</span>
+        </label>
         <button onclick="executarAcao('/carga', 'Carga inicial concluída!')" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-200 text-sm font-medium border border-slate-700/80 transition">
           1. Carregar Dados
         </button>
-        <button onclick="executarAcao('/processar', 'Processamento concluído!')" class="px-4 py-2 rounded-lg bg-[#3D194F] hover:bg-[#4e2165] text-[#F0EAF1] text-sm font-medium border border-[#EB14ED]/50 transition flex items-center gap-2">
+        <button onclick="processarNotas()" class="px-4 py-2 rounded-lg bg-[#3D194F] hover:bg-[#4e2165] text-[#F0EAF1] text-sm font-medium border border-[#EB14ED]/50 transition flex items-center gap-2">
           <span class="w-1.5 h-1.5 rounded-full bg-[#EB14ED]"></span>
           2. Processar Pendentes
+        </button>
+        <button onclick="resetarDemo()" class="px-3.5 py-2 rounded-lg bg-slate-950 hover:bg-rose-950/40 text-slate-400 hover:text-rose-300 text-sm font-medium border border-slate-800 transition">
+          Resetar Demo
         </button>
         <a href="/docs" target="_blank" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-[#F0EAF1]/90 text-sm font-medium border border-slate-800 transition">
           Swagger API
@@ -191,6 +205,16 @@ def dashboard():
       box.textContent = msg + ' ' + JSON.stringify(data);
       box.classList.remove('hidden');
       carregarNotas('');
+    }
+
+    async function processarNotas() {
+      const usarIA = document.getElementById('chkUsarIA').checked;
+      await executarAcao(`/processar?usar_ia=${usarIA}`, 'Processamento concluído!');
+    }
+
+    async function resetarDemo() {
+      if (!confirm('Deseja limpar os dados atuais do banco para executar uma nova rodada de teste?')) return;
+      await executarAcao('/resetar-demo', 'Base resetada!');
     }
 
     async function carregarNotas(statusFiltro) {
