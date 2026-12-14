@@ -1,0 +1,111 @@
+[
+  {
+    "id": "N01",
+    "formato": "json",
+    "conteudo": {
+      "cnpj_emitente": "52.601.815/0001-20",
+      "emitente": "Acme Ltda",
+      "numero_nota": "4512",
+      "pedido": "PC-100",
+      "emissao": "2026-11-03",
+      "valor_total": 1500.0
+    }
+  },
+  {
+    "id": "N02",
+    "formato": "texto",
+    "conteudo": "BETA SERVICOS LTDA  CNPJ 90.830.166/0001-28\nNF-e nº 000.881 série 1  emissão 04/11/2026\nRef. seu pedido PC-101\nServiço de manutenção predial - nov/26 ..... R$ 320,50\nVALOR TOTAL DA NOTA: R$ 320,50"
+  },
+  {
+    "id": "N03",
+    "formato": "json",
+    "conteudo": {
+      "cnpj_emitente": "13.186.091/0001-43",
+      "emitente": "Gama Tecnologia S.A.",
+      "numero_nota": "20931",
+      "pedido": "PC-102",
+      "emissao": "2026-11-05",
+      "valor_total": 10030.0
+    }
+  },
+  {
+    "id": "N04",
+    "formato": "texto",
+    "conteudo": "Delta Insumos\nCNPJ: 39099603000128\nNota fiscal 7710 - 06/11/2026\nPedido de compra: PC-103\nItens: 40 cx papel A4 R$ 3.200,00; 10 toner R$ 880,00\nTotal: R$ 4.080,00"
+  },
+  {
+    "id": "N05",
+    "formato": "json",
+    "conteudo": {
+      "cnpj_emitente": "08.246.281/0001-79",
+      "emitente": "Epsilon Logística Ltda",
+      "numero_nota": "3302",
+      "pedido": "PC-104",
+      "emissao": "2026-11-06",
+      "valor_total": 2700.0
+    }
+  },
+  {
+    "id": "N06",
+    "formato": "texto",
+    "conteudo": "ZETA PAPELARIA ME - CNPJ 94.821.993/0001-06\nNF 1188 emitida em 07/11/2026\nMaterial de escritório conforme combinado\nValor total R$ 890,00"
+  },
+  {
+    "id": "N07",
+    "formato": "json",
+    "conteudo": {
+      "cnpj_emitente": "62.527.601/0001-04",
+      "emitente": "Lambda Comércio Ltda",
+      "numero_nota": "602",
+      "pedido": "PC-999",
+      "emissao": "2026-11-07",
+      "valor_total": 1250.0
+    }
+  },
+  {
+    "id": "N08",
+    "formato": "texto",
+    "conteudo": "Eta Manutenção Ltda.  C.N.P.J. 51.819.093/0001-14\nNota Fiscal de Serviço n. 0457 — 08/11/2026\nPedido PC-107 / Manutenção ar-condicionado\nTOTAL R$ 700,00"
+  },
+  {
+    "id": "N09",
+    "formato": "json",
+    "conteudo": {
+      "cnpj_emitente": "52.601.815/0001-20",
+      "emitente": "Acme Ltda",
+      "numero_nota": "4512",
+      "pedido": "PC-100",
+      "emissao": "2026-11-03",
+      "valor_total": 1500.0
+    }
+  },
+  {
+    "id": "N10",
+    "formato": "json",
+    "conteudo": {
+      "cnpj_emitente": "78.657.975/0001-84",
+      "emitente": "Theta Software S.A.",
+      "numero_nota": "98120",
+      "pedido": "PC-108",
+      "emissao": "2026-11-10",
+      "valor_total": 62000.0
+    }
+  },
+  {
+    "id": "N11",
+    "formato": "texto",
+    "conteudo": "IOTA LIMPEZA LTDA  CNPJ 43.231.948/0001-60\nNF-e 3391 de 10/11/2026 - Ped. PC-109\nServiços de limpeza outubro\nValor: R$ 450,00"
+  },
+  {
+    "id": "N12",
+    "formato": "json",
+    "conteudo": {
+      "cnpj_emitente": "62.527.601/0001-04",
+      "emitente": "Lambda Comércio Ltda",
+      "numero_nota": "611",
+      "pedido": "PC-110",
+      "emissao": "2026-11-11",
+      "valor_total": 3300.0
+    }
+  }
+]

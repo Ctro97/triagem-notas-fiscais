@@ -1,0 +1,12 @@
+pedido,cnpj_fornecedor,fornecedor,valor,status
+PC-100,52.601.815/0001-20,Acme Ltda,1500.00,aberto
+PC-101,90.830.166/0001-28,Beta Serviços Ltda,320.50,aberto
+PC-102,13.186.091/0001-43,Gama Tecnologia S.A.,10000.00,aberto
+PC-103,39.099.603/0001-28,Delta Insumos Ltda,4000.00,aberto
+PC-104,08.246.281/0001-79,Epsilon Logística Ltda,2500.00,aberto
+PC-105,94.821.993/0001-06,Zeta Papelaria ME,890.00,aberto
+PC-106,94.821.993/0001-06,Zeta Papelaria ME,890.00,aberto
+PC-107,51.819.093/0001-11,Eta Manutenção Ltda,700.00,aberto
+PC-108,78.657.975/0001-84,Theta Software S.A.,62000.00,aberto
+PC-109,43.231.948/0001-60,Iota Limpeza Ltda,450.00,fechado
+PC-110,75.749.118/0001-16,Kappa Consultoria Ltda,3300.00,aberto
